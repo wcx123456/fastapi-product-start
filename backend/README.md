@@ -21,7 +21,7 @@ $ uv sync
 
 Then you can activate the virtual environment with:
 
-```console
+```console  
 $ source .venv/bin/activate
 ```
 

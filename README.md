@@ -4,6 +4,10 @@
 <a href="https://github.com/fastapi/full-stack-fastapi-template/actions?query=workflow%3A%22Test+Backend%22" target="_blank"><img src="https://github.com/fastapi/full-stack-fastapi-template/workflows/Test%20Backend/badge.svg" alt="Test Backend"></a>
 <a href="https://coverage-badge.samuelcolvin.workers.dev/redirect/fastapi/full-stack-fastapi-template" target="_blank"><img src="https://coverage-badge.samuelcolvin.workers.dev/fastapi/full-stack-fastapi-template.svg" alt="Coverage"></a>
 
+> 📚 **[中文项目结构说明](./PROJECT_STRUCTURE_ZH.md)** | [Chinese Project Structure Documentation](./PROJECT_STRUCTURE_ZH.md)
+>
+> 🎓 **[Django/Conda 开发者快速上手指南](./docs/README.md)** | 从 Django + conda 迁移到 FastAPI + uv + Docker 的完整指南
+
 ## Technology Stack and Features
 
 - ⚡ [**FastAPI**](https://fastapi.tiangolo.com) for the Python backend API.

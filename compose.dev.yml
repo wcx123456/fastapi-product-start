@@ -1,0 +1,37 @@
+# compose.dev.yml - 只启动后端服务，连接云数据库
+# 使用方式：docker compose -f compose.dev.yml up
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env.dev    # 使用开发环境配置
+    environment:
+      # 连接云数据库（不是本地 Docker 数据库）
+      - POSTGRES_SERVER=${POSTGRES_SERVER}    # 从 .env.dev 读取云数据库地址
+      - POSTGRES_PORT=${POSTGRES_PORT:-5432}
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - POSTGRES_DB=${POSTGRES_DB}
+
+      # 其他配置
+      - ENVIRONMENT=dev
+      - DOMAIN=localhost
+      - FRONTEND_HOST=http://localhost:5173
+      - BACKEND_CORS_ORIGINS=http://localhost,http://localhost:5173
+      - SECRET_KEY=${SECRET_KEY}
+      - FIRST_SUPERUSER=${FIRST_SUPERUSER}
+      - FIRST_SUPERUSER_PASSWORD=${FIRST_SUPERUSER_PASSWORD}
+
+    command: fastapi run --reload --host 0.0.0.0 --port 8000 app/main.py
+
+    # 开发时挂载代码，实现热重载
+    volumes:
+      - ./backend:/app/backend
+
+    # 不依赖本地数据库
+    # depends_on:  # ← 注释掉，因为数据库在云上
